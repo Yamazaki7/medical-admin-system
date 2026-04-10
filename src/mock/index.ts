@@ -135,9 +135,11 @@ const permissions = [
   { id: 4, name: '挂号管理', code: 'registration', type: 'menu', parentId: 0, path: '/registration', icon: 'Tickets', sort: 4 },
   { id: 5, name: '病历管理', code: 'medical-record', type: 'menu', parentId: 0, path: '/medical-record', icon: 'Document', sort: 5 },
   { id: 6, name: '字幕工具', code: 'subtitle', type: 'menu', parentId: 0, path: '/subtitle', icon: 'VideoCamera', sort: 6 },
-  { id: 7, name: '用户管理', code: 'user', type: 'menu', parentId: 0, path: '/system/user', icon: 'UserFilled', sort: 7 },
-  { id: 8, name: '角色管理', code: 'role', type: 'menu', parentId: 0, path: '/system/role', icon: 'Stamp', sort: 8 },
-  { id: 9, name: '权限管理', code: 'permission', type: 'menu', parentId: 0, path: '/system/permission', icon: 'Key', sort: 9 }
+  { id: 7, name: '客服管理', code: 'customer', type: 'menu', parentId: 0, path: '/customer', icon: 'Service', sort: 7 },
+  { id: 8, name: '患者登记', code: 'registration-form', type: 'menu', parentId: 0, path: '/registration-form', icon: 'EditPen', sort: 8 },
+  { id: 9, name: '用户管理', code: 'user', type: 'menu', parentId: 0, path: '/system/user', icon: 'UserFilled', sort: 9 },
+  { id: 10, name: '角色管理', code: 'role', type: 'menu', parentId: 0, path: '/system/role', icon: 'Stamp', sort: 10 },
+  { id: 11, name: '权限管理', code: 'permission', type: 'menu', parentId: 0, path: '/system/permission', icon: 'Key', sort: 11 }
 ]
 
 // 模拟延迟
@@ -594,6 +596,8 @@ export default {
     await delay()
     const allMenus = [
       { path: '/dashboard', name: '首页', icon: 'HomeFilled' },
+      { path: '/registration-form', name: '患者登记', icon: 'EditPen' },
+      { path: '/customer', name: '客服管理', icon: 'Service' },
       { path: '/patient', name: '患者管理', icon: 'User' },
       { path: '/doctor', name: '医生管理', icon: 'Avatar' },
       { path: '/department', name: '科室管理', icon: 'OfficeBuilding' },

@@ -57,6 +57,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '字幕工具', icon: 'VideoCamera' }
       },
       {
+        path: '/customer',
+        name: 'Customer',
+        component: () => import('@/views/customer/index.vue'),
+        meta: { title: '客服管理', icon: 'Service' }
+      },
+      {
+        path: '/registration-form',
+        name: 'RegistrationForm',
+        component: () => import('@/views/registration-form/index.vue'),
+        meta: { title: '患者登记', icon: 'EditPen' }
+      },
+      {
         path: '/system/user',
         name: 'SystemUser',
         component: () => import('@/views/system/user/index.vue'),

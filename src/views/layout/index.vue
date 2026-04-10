@@ -190,9 +190,10 @@ const handleCommand = (command: string) => {
 }
 
 .layout-aside {
-  background-color: #304156;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
   transition: width 0.3s;
   overflow: hidden;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
@@ -202,13 +203,32 @@ const handleCommand = (command: string) => {
   color: #fff;
   font-size: 18px;
   font-weight: bold;
-  background-color: #263445;
+  background: rgba(255, 255, 255, 0.05);
   white-space: nowrap;
   overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .el-menu {
   border-right: none;
+  background-color: transparent !important;
+}
+
+.el-menu :deep(.el-menu-item),
+.el-menu :deep(.el-sub-menu__title) {
+  margin: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.el-menu :deep(.el-menu-item:hover),
+.el-menu :deep(.el-sub-menu__title:hover) {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.el-menu :deep(.el-menu-item.is-active) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: #fff !important;
 }
 
 .layout-header {
@@ -216,9 +236,9 @@ const handleCommand = (command: string) => {
   justify-content: space-between;
   align-items: center;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 21, 41, 0.06);
   padding: 0 20px;
-  height: 50px;
+  height: 56px;
 }
 
 .header-left {
@@ -230,6 +250,12 @@ const handleCommand = (command: string) => {
 .collapse-btn {
   font-size: 20px;
   cursor: pointer;
+  color: #666;
+  transition: color 0.3s;
+}
+
+.collapse-btn:hover {
+  color: #409eff;
 }
 
 .header-right {
@@ -240,12 +266,20 @@ const handleCommand = (command: string) => {
 .user-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.user-info:hover {
+  background: #f5f7fa;
 }
 
 .username {
   color: #333;
+  font-weight: 500;
 }
 
 .tabs-container {
@@ -253,32 +287,46 @@ const handleCommand = (command: string) => {
   align-items: center;
   background: #fff;
   border-bottom: 1px solid #e4e7ed;
-  padding: 0 10px;
+  padding: 0 15px;
+  height: 40px;
 }
 
 .tabs-container :deep(.el-tabs) {
   flex: 1;
-  height: 36px;
+  height: 40px;
 }
 
 .tabs-container :deep(.el-tabs__header) {
   margin: 0;
-  height: 36px;
+  height: 40px;
 }
 
 .tabs-container :deep(.el-tabs__nav-wrap) {
-  height: 36px;
+  height: 40px;
 }
 
 .tabs-container :deep(.el-tabs__item) {
   height: 32px;
   line-height: 32px;
+  border-radius: 6px 6px 0 0 !important;
+  margin-right: 4px;
+  transition: all 0.3s;
+}
+
+.tabs-container :deep(.el-tabs__item.is-active) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff !important;
+}
+
+.tabs-container :deep(.el-tabs__item .el-icon-close) {
+  color: inherit;
 }
 
 .tab-label {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  font-size: 13px;
 }
 
 .tabs-dropdown {
@@ -286,8 +334,9 @@ const handleCommand = (command: string) => {
 }
 
 .layout-main {
-  background: #f0f2f5;
+  background: #f5f7fa;
   padding: 20px;
   overflow-y: auto;
+  min-height: calc(100vh - 96px);
 }
 </style>
