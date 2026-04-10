@@ -1,0 +1,130 @@
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { useUserStore } from '@/store/user'
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/login/index.vue'),
+    meta: { title: '登录' }
+  },
+  {
+    path: '/',
+    name: 'Layout',
+    component: () => import('@/views/layout/index.vue'),
+    redirect: '/dashboard',
+    children: [
+      {
+        path: '/dashboard',
+        name: 'Dashboard',
+        component: () => import('@/views/dashboard/index.vue'),
+        meta: { title: '首页', icon: 'HomeFilled' }
+      },
+      {
+        path: '/patient',
+        name: 'Patient',
+        component: () => import('@/views/patient/index.vue'),
+        meta: { title: '患者管理', icon: 'User' }
+      },
+      {
+        path: '/doctor',
+        name: 'Doctor',
+        component: () => import('@/views/doctor/index.vue'),
+        meta: { title: '医生管理', icon: 'Avatar' }
+      },
+      {
+        path: '/department',
+        name: 'Department',
+        component: () => import('@/views/department/index.vue'),
+        meta: { title: '科室管理', icon: 'OfficeBuilding' }
+      },
+      {
+        path: '/registration',
+        name: 'Registration',
+        component: () => import('@/views/registration/index.vue'),
+        meta: { title: '挂号管理', icon: 'Tickets' }
+      },
+      {
+        path: '/medical-record',
+        name: 'MedicalRecord',
+        component: () => import('@/views/medical-record/index.vue'),
+        meta: { title: '病历管理', icon: 'Document' }
+      },
+      {
+        path: '/subtitle',
+        name: 'Subtitle',
+        component: () => import('@/views/subtitle/index.vue'),
+        meta: { title: '字幕工具', icon: 'VideoCamera' }
+      },
+      {
+        path: '/system/user',
+        name: 'SystemUser',
+        component: () => import('@/views/system/user/index.vue'),
+        meta: { title: '用户管理', icon: 'UserFilled' }
+      },
+      {
+        path: '/system/role',
+        name: 'SystemRole',
+        component: () => import('@/views/system/role/index.vue'),
+        meta: { title: '角色管理', icon: 'Stamp' }
+      },
+      {
+        path: '/system/permission',
+        name: 'SystemPermission',
+        component: () => import('@/views/system/permission/index.vue'),
+        meta: { title: '权限管理', icon: 'Key' }
+      }
+    ]
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes
+})
+
+// 路由守卫
+router.beforeEach((to, from, next) => {
+  const userStore = useUserStore()
+
+  // 设置页面标题
+  document.title = `${to.meta.title || '医疗管理系统'} - 医疗后台管理系统`
+
+  // 如果是登录页面，已登录则跳转首页
+  if (to.path === '/login') {
+    if (userStore.checkAuth()) {
+      next('/dashboard')
+    } else {
+      next()
+    }
+    return
+  }
+
+  // 未登录跳转登录页
+  if (!userStore.checkAuth()) {
+    next('/login')
+    return
+  }
+
+  // 检查权限
+  const userRole = userStore.user?.role
+  const userPermissions = userStore.user?.permissions || []
+
+  // 管理员拥有所有权限
+  if (userRole === 'admin' || userPermissions.includes('*')) {
+    next()
+    return
+  }
+
+  // 检查路由权限
+  const pathCode = to.path.replace('/', '').replace('system/', '')
+  if (to.path === '/dashboard' || userPermissions.includes(pathCode)) {
+    next()
+    return
+  }
+
+  // 无权限跳转首页
+  next('/dashboard')
+})
+
+export default router
