@@ -85,6 +85,24 @@ const routes: RouteRecordRaw[] = [
         name: 'SystemPermission',
         component: () => import('@/views/system/permission/index.vue'),
         meta: { title: '权限管理', icon: 'Key' }
+      },
+      {
+        path: '/medicine',
+        name: 'Medicine',
+        component: () => import('@/views/medicine/index.vue'),
+        meta: { title: '药品管理', icon: 'FirstAidKit' }
+      },
+      {
+        path: '/billing',
+        name: 'Billing',
+        component: () => import('@/views/billing/index.vue'),
+        meta: { title: '收费管理', icon: 'Money' }
+      },
+      {
+        path: '/schedule',
+        name: 'Schedule',
+        component: () => import('@/views/schedule/index.vue'),
+        meta: { title: '排班管理', icon: 'Calendar' }
       }
     ]
   }

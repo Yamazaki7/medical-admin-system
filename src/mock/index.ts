@@ -139,7 +139,10 @@ const permissions = [
   { id: 8, name: '患者登记', code: 'registration-form', type: 'menu', parentId: 0, path: '/registration-form', icon: 'EditPen', sort: 8 },
   { id: 9, name: '用户管理', code: 'user', type: 'menu', parentId: 0, path: '/system/user', icon: 'UserFilled', sort: 9 },
   { id: 10, name: '角色管理', code: 'role', type: 'menu', parentId: 0, path: '/system/role', icon: 'Stamp', sort: 10 },
-  { id: 11, name: '权限管理', code: 'permission', type: 'menu', parentId: 0, path: '/system/permission', icon: 'Key', sort: 11 }
+  { id: 11, name: '权限管理', code: 'permission', type: 'menu', parentId: 0, path: '/system/permission', icon: 'Key', sort: 11 },
+  { id: 12, name: '排班管理', code: 'schedule', type: 'menu', parentId: 0, path: '/schedule', icon: 'Calendar', sort: 12 },
+  { id: 13, name: '药品管理', code: 'medicine', type: 'menu', parentId: 0, path: '/medicine', icon: 'FirstAidKit', sort: 13 },
+  { id: 14, name: '收费管理', code: 'billing', type: 'menu', parentId: 0, path: '/billing', icon: 'Money', sort: 14 }
 ]
 
 // 模拟延迟
@@ -603,6 +606,9 @@ export default {
       { path: '/department', name: '科室管理', icon: 'OfficeBuilding' },
       { path: '/registration', name: '挂号管理', icon: 'Tickets' },
       { path: '/medical-record', name: '病历管理', icon: 'Document' },
+      { path: '/schedule', name: '排班管理', icon: 'Calendar' },
+      { path: '/medicine', name: '药品管理', icon: 'FirstAidKit' },
+      { path: '/billing', name: '收费管理', icon: 'Money' },
       { path: '/subtitle', name: '字幕工具', icon: 'VideoCamera' },
       {
         path: '/system',

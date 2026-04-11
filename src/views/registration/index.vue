@@ -84,7 +84,7 @@
 
       <el-table :data="tableData" v-loading="loading" border stripe class="data-table">
         <el-table-column prop="id" label="ID" width="70" align="center" />
-        <el-table-column prop="patientName" label="患者姓名" width="100">
+        <el-table-column prop="patientName" label="患者姓名" min-width="100">
           <template #default="{ row }">
             <div class="patient-cell">
               <el-icon><User /></el-icon>
@@ -92,7 +92,7 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="doctorName" label="医生姓名" width="120">
+        <el-table-column prop="doctorName" label="医生姓名" min-width="120">
           <template #default="{ row }">
             <div class="doctor-cell">
               <el-icon><Avatar /></el-icon>
@@ -100,26 +100,26 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="departmentName" label="科室" width="100">
+        <el-table-column prop="departmentName" label="科室" min-width="100">
           <template #default="{ row }">
             <el-tag size="small" effect="plain">{{ row.departmentName }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="registrationDate" label="挂号日期" width="120" align="center" />
-        <el-table-column prop="registrationTime" label="时间段" width="120" align="center" />
-        <el-table-column prop="fee" label="挂号费" width="100" align="right">
+        <el-table-column prop="registrationDate" label="挂号日期" min-width="120" align="center" />
+        <el-table-column prop="registrationTime" label="时间段" min-width="130" align="center" />
+        <el-table-column prop="fee" label="挂号费" min-width="100" align="right">
           <template #default="{ row }">
             <span class="fee-text">¥{{ row.fee }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="status" label="状态" width="100" align="center">
+        <el-table-column prop="status" label="状态" min-width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="statusMap[row.status].type" effect="dark" size="small">
               {{ statusMap[row.status].label }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createTime" label="创建时间" width="170" />
+        <el-table-column prop="createTime" label="创建时间" min-width="170" />
         <el-table-column label="操作" width="150" fixed="right" align="center">
           <template #default="{ row }">
             <el-button type="primary" link size="small" @click="handleEdit(row)">
