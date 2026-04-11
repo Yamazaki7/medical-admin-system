@@ -75,7 +75,50 @@
       </el-col>
     </el-row>
 
+    <!-- 图表区域 -->
     <el-row :gutter="20" style="margin-top: 20px">
+      <el-col :span="16">
+        <el-card class="chart-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <div class="header-left">
+                <el-icon><TrendCharts /></el-icon>
+                <span>挂号趋势</span>
+              </div>
+              <el-radio-group v-model="chartPeriod" size="small">
+                <el-radio-button value="week">近7天</el-radio-button>
+                <el-radio-button value="month">近30天</el-radio-button>
+              </el-radio-group>
+            </div>
+          </template>
+          <div ref="lineChartRef" class="chart-container"></div>
+        </el-card>
+      </el-col>
+      <el-col :span="8">
+        <el-card class="chart-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <el-icon><PieChart /></el-icon>
+              <span>科室挂号分布</span>
+            </div>
+          </template>
+          <div ref="pieChartRef" class="chart-container"></div>
+        </el-card>
+      </el-col>
+    </el-row>
+
+    <el-row :gutter="20" style="margin-top: 20px">
+      <el-col :span="12">
+        <el-card class="chart-card" shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <el-icon><BarChart /></el-icon>
+              <span>医生接诊排行</span>
+            </div>
+          </template>
+          <div ref="barChartRef" class="chart-container"></div>
+        </el-card>
+      </el-col>
       <el-col :span="12">
         <el-card class="quick-entry-card" shadow="hover">
           <template #header>
@@ -112,42 +155,13 @@
           </div>
         </el-card>
       </el-col>
-      <el-col :span="12">
-        <el-card class="notice-card" shadow="hover">
-          <template #header>
-            <div class="card-header">
-              <el-icon><Bell /></el-icon>
-              <span>系统公告</span>
-            </div>
-          </template>
-          <el-timeline>
-            <el-timeline-item timestamp="2024-01-15" placement="top" color="#667eea">
-              <div class="timeline-card">
-                <h4>系统升级通知</h4>
-                <p>系统将于本周六凌晨进行升级维护</p>
-              </div>
-            </el-timeline-item>
-            <el-timeline-item timestamp="2024-01-10" placement="top" color="#764ba2">
-              <div class="timeline-card">
-                <h4>新功能上线</h4>
-                <p>病历管理模块新增批量导出功能</p>
-              </div>
-            </el-timeline-item>
-            <el-timeline-item timestamp="2024-01-05" placement="top" color="#f5576c">
-              <div class="timeline-card">
-                <h4>安全提醒</h4>
-                <p>请定期修改密码，确保账号安全</p>
-              </div>
-            </el-timeline-item>
-          </el-timeline>
-        </el-card>
-      </el-col>
     </el-row>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
+import * as echarts from 'echarts'
 import { getPatientList, getDoctorList, getDepartmentList, getRegistrationList } from '@/api'
 
 const stats = ref({
@@ -155,6 +169,226 @@ const stats = ref({
   doctorCount: 0,
   todayRegistration: 0,
   departmentCount: 0
+})
+
+const chartPeriod = ref('week')
+const lineChartRef = ref<HTMLElement>()
+const pieChartRef = ref<HTMLElement>()
+const barChartRef = ref<HTMLElement>()
+
+let lineChart: echarts.ECharts | null = null
+let pieChart: echarts.ECharts | null = null
+let barChart: echarts.ECharts | null = null
+
+// 生成模拟数据
+const generateWeekData = () => {
+  const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+  return days.map(() => Math.floor(Math.random() * 50) + 20)
+}
+
+const generateMonthData = () => {
+  const data = []
+  for (let i = 1; i <= 30; i++) {
+    data.push(Math.floor(Math.random() * 80) + 30)
+  }
+  return data
+}
+
+// 初始化折线图
+const initLineChart = () => {
+  if (!lineChartRef.value) return
+
+  lineChart = echarts.init(lineChartRef.value)
+
+  const xData = chartPeriod.value === 'week'
+    ? ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+    : Array.from({ length: 30 }, (_, i) => `${i + 1}日`)
+
+  const yData = chartPeriod.value === 'week' ? generateWeekData() : generateMonthData()
+
+  const option = {
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#eee',
+      borderWidth: 1,
+      textStyle: { color: '#333' },
+      axisPointer: {
+        type: 'shadow',
+        shadowStyle: { color: 'rgba(102, 126, 234, 0.1)' }
+      }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '10%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: xData,
+      axisLine: { lineStyle: { color: '#e0e0e0' } },
+      axisLabel: { color: '#666' }
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#666' }
+    },
+    series: [{
+      name: '挂号人数',
+      type: 'line',
+      smooth: true,
+      symbol: 'circle',
+      symbolSize: 8,
+      data: yData,
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(102, 126, 234, 0.3)' },
+          { offset: 1, color: 'rgba(102, 126, 234, 0.05)' }
+        ])
+      },
+      lineStyle: {
+        width: 3,
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#667eea' },
+          { offset: 1, color: '#764ba2' }
+        ])
+      },
+      itemStyle: { color: '#667eea' }
+    }]
+  }
+
+  lineChart.setOption(option)
+}
+
+// 初始化饼图
+const initPieChart = () => {
+  if (!pieChartRef.value) return
+
+  pieChart = echarts.init(pieChartRef.value)
+
+  const option = {
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#eee',
+      borderWidth: 1,
+      textStyle: { color: '#333' },
+      formatter: '{b}: {c} ({d}%)'
+    },
+    legend: {
+      orient: 'vertical',
+      right: '5%',
+      top: 'center',
+      itemWidth: 10,
+      itemHeight: 10,
+      textStyle: { color: '#666', fontSize: 12 }
+    },
+    series: [{
+      type: 'pie',
+      radius: ['45%', '70%'],
+      center: ['35%', '50%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 6,
+        borderColor: '#fff',
+        borderWidth: 2
+      },
+      label: { show: false },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: 14,
+          fontWeight: 'bold'
+        },
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.2)'
+        }
+      },
+      data: [
+        { value: 235, name: '内科', itemStyle: { color: '#667eea' } },
+        { value: 185, name: '外科', itemStyle: { color: '#764ba2' } },
+        { value: 156, name: '儿科', itemStyle: { color: '#f5576c' } },
+        { value: 128, name: '妇产科', itemStyle: { color: '#4facfe' } },
+        { value: 98, name: '骨科', itemStyle: { color: '#43e97b' } },
+        { value: 76, name: '其他', itemStyle: { color: '#f093fb' } }
+      ]
+    }]
+  }
+
+  pieChart.setOption(option)
+}
+
+// 初始化柱状图
+const initBarChart = () => {
+  if (!barChartRef.value) return
+
+  barChart = echarts.init(barChartRef.value)
+
+  const option = {
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#eee',
+      borderWidth: 1,
+      textStyle: { color: '#333' },
+      axisPointer: { type: 'shadow' }
+    },
+    grid: {
+      left: '3%',
+      right: '4%',
+      bottom: '3%',
+      top: '10%',
+      containLabel: true
+    },
+    xAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#666' }
+    },
+    yAxis: {
+      type: 'category',
+      data: ['张医生', '李医生', '王医生', '赵医生', '刘医生'],
+      axisLine: { lineStyle: { color: '#e0e0e0' } },
+      axisLabel: { color: '#666' }
+    },
+    series: [{
+      name: '接诊人数',
+      type: 'bar',
+      data: [156, 142, 128, 115, 98],
+      barWidth: 20,
+      itemStyle: {
+        borderRadius: [0, 6, 6, 0],
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#667eea' },
+          { offset: 1, color: '#764ba2' }
+        ])
+      }
+    }]
+  }
+
+  barChart.setOption(option)
+}
+
+// 窗口大小变化时重新渲染图表
+const handleResize = () => {
+  lineChart?.resize()
+  pieChart?.resize()
+  barChart?.resize()
+}
+
+// 监听周期变化
+watch(chartPeriod, () => {
+  initLineChart()
 })
 
 onMounted(async () => {
@@ -171,6 +405,22 @@ onMounted(async () => {
     todayRegistration: regRes.data.total,
     departmentCount: deptRes.data.total
   }
+
+  // 初始化图表
+  setTimeout(() => {
+    initLineChart()
+    initPieChart()
+    initBarChart()
+  }, 100)
+
+  window.addEventListener('resize', handleResize)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+  lineChart?.dispose()
+  pieChart?.dispose()
+  barChart?.dispose()
 })
 </script>
 
@@ -312,14 +562,24 @@ onMounted(async () => {
   background: rgba(144, 147, 153, 0.1);
 }
 
-/* 快捷入口卡片 */
-.quick-entry-card,
-.notice-card {
+/* 图表卡片 */
+.chart-card {
   border-radius: 12px;
   border: none;
 }
 
+.chart-card :deep(.el-card__header) {
+  padding: 15px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
 .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -329,6 +589,16 @@ onMounted(async () => {
 
 .card-header .el-icon {
   color: #667eea;
+}
+
+.chart-container {
+  height: 300px;
+}
+
+/* 快捷入口卡片 */
+.quick-entry-card {
+  border-radius: 12px;
+  border: none;
 }
 
 .quick-entry {
@@ -398,32 +668,5 @@ onMounted(async () => {
   font-size: 13px;
   color: #606266;
   transition: color 0.3s;
-}
-
-/* 时间线 */
-.timeline-card {
-  background: #f5f7fa;
-  padding: 12px 15px;
-  border-radius: 8px;
-}
-
-.timeline-card h4 {
-  margin: 0 0 6px;
-  font-size: 14px;
-  color: #1a1a2e;
-}
-
-.timeline-card p {
-  margin: 0;
-  font-size: 12px;
-  color: #909399;
-}
-
-.notice-card :deep(.el-timeline-item__wrapper) {
-  padding-left: 20px;
-}
-
-.notice-card :deep(.el-timeline-item__timestamp) {
-  font-size: 12px;
 }
 </style>
