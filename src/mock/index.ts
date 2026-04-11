@@ -609,6 +609,9 @@ export default {
       { path: '/schedule', name: '排班管理', icon: 'Calendar' },
       { path: '/medicine', name: '药品管理', icon: 'FirstAidKit' },
       { path: '/billing', name: '收费管理', icon: 'Money' },
+      { path: '/hospitalization', name: '住院管理', icon: 'House' },
+      { path: '/checkup', name: '体检管理', icon: 'DocumentChecked' },
+      { path: '/message', name: '消息中心', icon: 'Bell' },
       { path: '/subtitle', name: '字幕工具', icon: 'VideoCamera' },
       {
         path: '/system',

@@ -103,6 +103,24 @@ const routes: RouteRecordRaw[] = [
         name: 'Schedule',
         component: () => import('@/views/schedule/index.vue'),
         meta: { title: '排班管理', icon: 'Calendar' }
+      },
+      {
+        path: '/hospitalization',
+        name: 'Hospitalization',
+        component: () => import('@/views/hospitalization/index.vue'),
+        meta: { title: '住院管理', icon: 'House' }
+      },
+      {
+        path: '/checkup',
+        name: 'Checkup',
+        component: () => import('@/views/checkup/index.vue'),
+        meta: { title: '体检管理', icon: 'DocumentChecked' }
+      },
+      {
+        path: '/message',
+        name: 'Message',
+        component: () => import('@/views/message/index.vue'),
+        meta: { title: '消息中心', icon: 'Bell' }
       }
     ]
   }
