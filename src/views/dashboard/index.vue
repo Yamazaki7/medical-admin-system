@@ -7,7 +7,7 @@
         <p>高效、安全、智能的医疗信息化解决方案</p>
       </div>
       <div class="welcome-illustration">
-        <el-icon class="illustration-icon"><FirstAidKit /></el-icon>
+        <i class="iconfont icon-yiyuan illustration-icon"></i>
       </div>
     </div>
 
@@ -16,14 +16,14 @@
       <el-col :span="6">
         <el-card class="stat-card" shadow="hover">
           <div class="stat-icon patient">
-            <el-icon><User /></el-icon>
+            <i class="iconfont icon-huanzhe"></i>
           </div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.patientCount }}</div>
             <div class="stat-label">患者总数</div>
           </div>
           <div class="stat-trend up">
-            <el-icon><Top /></el-icon>
+            <i class="iconfont icon-shangsheng"></i>
             <span>12%</span>
           </div>
         </el-card>
@@ -31,14 +31,14 @@
       <el-col :span="6">
         <el-card class="stat-card" shadow="hover">
           <div class="stat-icon doctor">
-            <el-icon><Avatar /></el-icon>
+            <i class="iconfont icon-yisheng"></i>
           </div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.doctorCount }}</div>
             <div class="stat-label">医生总数</div>
           </div>
           <div class="stat-trend up">
-            <el-icon><Top /></el-icon>
+            <i class="iconfont icon-shangsheng"></i>
             <span>5%</span>
           </div>
         </el-card>
@@ -46,14 +46,14 @@
       <el-col :span="6">
         <el-card class="stat-card" shadow="hover">
           <div class="stat-icon registration">
-            <el-icon><Tickets /></el-icon>
+            <i class="iconfont icon-guahao"></i>
           </div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.todayRegistration }}</div>
             <div class="stat-label">今日挂号</div>
           </div>
           <div class="stat-trend up">
-            <el-icon><Top /></el-icon>
+            <i class="iconfont icon-shangsheng"></i>
             <span>8%</span>
           </div>
         </el-card>
@@ -61,14 +61,14 @@
       <el-col :span="6">
         <el-card class="stat-card" shadow="hover">
           <div class="stat-icon department">
-            <el-icon><OfficeBuilding /></el-icon>
+            <i class="iconfont icon-keshi"></i>
           </div>
           <div class="stat-info">
             <div class="stat-value">{{ stats.departmentCount }}</div>
             <div class="stat-label">科室数量</div>
           </div>
           <div class="stat-trend stable">
-            <el-icon><Minus /></el-icon>
+            <i class="iconfont icon-wending"></i>
             <span>稳定</span>
           </div>
         </el-card>
@@ -123,32 +123,32 @@
         <el-card class="quick-entry-card" shadow="hover">
           <template #header>
             <div class="card-header">
-              <el-icon><Grid /></el-icon>
+              <i class="iconfont icon-kuaijie" style="color: #667eea;"></i>
               <span>快捷入口</span>
             </div>
           </template>
           <div class="quick-entry">
             <div class="entry-item" @click="$router.push('/patient')">
               <div class="entry-icon patient">
-                <el-icon><User /></el-icon>
+                <i class="iconfont icon-huanzhe"></i>
               </div>
               <span>患者管理</span>
             </div>
             <div class="entry-item" @click="$router.push('/registration')">
               <div class="entry-icon registration">
-                <el-icon><Tickets /></el-icon>
+                <i class="iconfont icon-guahao"></i>
               </div>
               <span>挂号管理</span>
             </div>
             <div class="entry-item" @click="$router.push('/medical-record')">
               <div class="entry-icon medical">
-                <el-icon><Document /></el-icon>
+                <i class="iconfont icon-bingli"></i>
               </div>
               <span>病历管理</span>
             </div>
             <div class="entry-item" @click="$router.push('/doctor')">
               <div class="entry-icon doctor">
-                <el-icon><Avatar /></el-icon>
+                <i class="iconfont icon-yisheng"></i>
               </div>
               <span>医生管理</span>
             </div>
@@ -474,6 +474,7 @@ onUnmounted(() => {
 .illustration-icon {
   font-size: 80px;
   opacity: 0.3;
+  color: #fff;
 }
 
 /* 统计卡片 */
@@ -506,7 +507,7 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-.stat-icon .el-icon {
+.stat-icon .iconfont {
   font-size: 28px;
   color: #fff;
 }
@@ -546,10 +547,14 @@ onUnmounted(() => {
 .stat-trend {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   font-size: 12px;
   padding: 4px 8px;
   border-radius: 20px;
+}
+
+.stat-trend .iconfont {
+  font-size: 14px;
 }
 
 .stat-trend.up {
@@ -557,9 +562,17 @@ onUnmounted(() => {
   background: rgba(103, 194, 58, 0.1);
 }
 
+.stat-trend.up .iconfont {
+  color: #67c23a;
+}
+
 .stat-trend.stable {
   color: #909399;
   background: rgba(144, 147, 153, 0.1);
+}
+
+.stat-trend.stable .iconfont {
+  color: #909399;
 }
 
 /* 图表卡片 */
@@ -643,7 +656,7 @@ onUnmounted(() => {
   transition: all 0.3s;
 }
 
-.entry-icon .el-icon {
+.entry-icon .iconfont {
   font-size: 24px;
   color: #fff;
 }

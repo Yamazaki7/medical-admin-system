@@ -8,20 +8,29 @@
     <div class="login-box">
       <div class="login-header">
         <div class="logo-icon">
-          <el-icon><FirstAidKit /></el-icon>
+          <i class="iconfont icon-yiyuan" style="font-size: 36px; color: #fff;"></i>
         </div>
         <h2 class="login-title">医疗后台管理系统</h2>
         <p class="login-subtitle">Medical Management System</p>
       </div>
       <el-form :model="loginForm" :rules="rules" ref="formRef" class="login-form">
         <el-form-item prop="username">
-          <el-input v-model="loginForm.username" placeholder="请输入用户名" prefix-icon="User" size="large" />
+          <el-input v-model="loginForm.username" placeholder="请输入用户名" size="large">
+            <template #prefix>
+              <i class="iconfont icon-yonghu" style="font-size: 18px; color: #909399;"></i>
+            </template>
+          </el-input>
         </el-form-item>
         <el-form-item prop="password">
-          <el-input v-model="loginForm.password" type="password" placeholder="请输入密码" prefix-icon="Lock" size="large" show-password @keyup.enter="handleLogin" />
+          <el-input v-model="loginForm.password" type="password" placeholder="请输入密码" size="large" show-password @keyup.enter="handleLogin">
+            <template #prefix>
+              <i class="iconfont icon-mima" style="font-size: 18px; color: #909399;"></i>
+            </template>
+          </el-input>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" size="large" class="login-btn" :loading="loading" @click="handleLogin">
+            <i class="iconfont icon-denglu" style="margin-right: 8px;"></i>
             <span v-if="!loading">登 录</span>
             <span v-else>登录中...</span>
           </el-button>
@@ -29,7 +38,7 @@
       </el-form>
       <div class="login-tips">
         <div class="tips-title">
-          <el-icon><InfoFilled /></el-icon>
+          <i class="iconfont icon-tishi" style="color: #409eff;"></i>
           <span>测试账号</span>
         </div>
         <div class="tips-list">
